@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kayla</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2; /* Warna pink lembut ala iOS */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+
+        p {
+            color: #ff758f;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Animasi teks membal */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Styling untuk emoji hati yang jatuh */
+        .heart {
+            position: absolute;
+            top: -10%;
+            font-size: 24px;
+            animation: fall linear forwards;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Kayla ❤️</h1>
+        <p>I Love You So Much</p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heartEmojis = ['❤️', '💖', '💝', '💕', '🌸'];
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Pilih emoji acak
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            
+            // Posisi horizontal acak
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            // Ukuran acak
+            heart.style.fontSize = Math.random() * (30 - 15) + 15 + "px";
+            
+            // Kecepatan jatuh acak (antara 3 - 6 detik)
+            heart.style.animationDuration = Math.random() * (6 - 3) + 3 + "s";
+            
+            // Transparansi acak
+            heart.style.opacity = Math.random();
+
+            document.body.appendChild(heart);
+
+            // Hapus elemen setelah animasi selesai agar tidak berat
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Jalankan fungsi buat hati setiap 300 milidetik
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
